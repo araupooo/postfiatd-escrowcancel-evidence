@@ -1,0 +1,299 @@
+{
+  "cases": [
+    {
+      "case": "format_required_fields_present",
+      "detail": "sfOwner and sfOfferSequence plus common required fields present: format ok",
+      "pass": true
+    },
+    {
+      "case": "format_missing_owner_rejected",
+      "detail": "sfOwner absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_missing_offer_sequence_rejected",
+      "detail": "sfOfferSequence absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_missing_common_required_rejected",
+      "detail": "sfAccount or sfFee absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_optional_fields_absent_ok",
+      "detail": "every common optional field absent: format ok",
+      "pass": true
+    },
+    {
+      "case": "gate_no_amendment_never_disabled",
+      "detail": "amendment uint256{} maps to no feature: generic gate passes regardless of enabled state",
+      "pass": true
+    },
+    {
+      "case": "gate_check_extra_features_base_true",
+      "detail": "no checkExtraFeatures override in EscrowCancel: base returns true, no second gate",
+      "pass": true
+    },
+    {
+      "case": "flags_fix1543_enabled_universal_pass",
+      "detail": "fix1543 on: flags 0 and both universal bits pass the tfUniversalMask check",
+      "pass": true
+    },
+    {
+      "case": "flags_fix1543_enabled_low_bit_invalid",
+      "detail": "fix1543 on: flags=0x00000001 and 0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_fix1543_disabled_any_mask_passes",
+      "detail": "fix1543 off: mask is 0, so 0x00000001 and 0xFFFFFFFF pass the mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG even with fix1543 off",
+      "pass": true
+    },
+    {
+      "case": "flags_fix1543_enabled_nonuniversal_high_bit_invalid",
+      "detail": "fix1543 on: flags=0x20000000 (just below the universal bits) -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_always_success_zero_sequence",
+      "detail": "own preflight returns tesSUCCESS even for offer sequence 0; it reads no field",
+      "pass": true
+    },
+    {
+      "case": "preflight_always_success_max_sequence",
+      "detail": "own preflight returns tesSUCCESS for offer sequence 4294967295 and every value between",
+      "pass": true
+    },
+    {
+      "case": "preclaim_token_escrow_disabled_absent_success",
+      "detail": "featureTokenEscrow off, escrow absent: preclaim still tesSUCCESS, lookup skipped",
+      "pass": true
+    },
+    {
+      "case": "preclaim_token_escrow_disabled_skips_token_checks",
+      "detail": "featureTokenEscrow off, token escrow with issuer equal to account: preclaim tesSUCCESS, helpers not called",
+      "pass": true
+    },
+    {
+      "case": "preclaim_absent_tec_no_target",
+      "detail": "featureTokenEscrow on, escrow absent -> tecNO_TARGET",
+      "pass": true
+    },
+    {
+      "case": "preclaim_xrp_present_success",
+      "detail": "featureTokenEscrow on, XRP escrow present: tesSUCCESS, no helper called",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_issuer_is_account_tec_internal",
+      "detail": "Issue escrow whose issuer is the escrow account -> tecINTERNAL before requireAuth",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_require_auth_failure_passthrough",
+      "detail": "Issue escrow, requireAuth failure propagates unchanged",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issue_authorized_success",
+      "detail": "Issue escrow, authorized account: tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_issuer_is_account_precedes_issuance",
+      "detail": "MPT escrow, issuer is the account and issuance missing -> tecINTERNAL, issuance not yet read",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_issuance_missing_tec_object_not_found",
+      "detail": "MPT escrow, issuance entry absent -> tecOBJECT_NOT_FOUND before requireAuth",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_require_auth_failure_passthrough",
+      "detail": "MPT escrow, WeakAuth requireAuth failure propagates unchanged",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mpt_authorized_success",
+      "detail": "MPT escrow, issuance present and authorized: tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_absent_token_escrow_disabled_tec_no_target",
+      "detail": "escrow absent, featureTokenEscrow off -> tecNO_TARGET",
+      "pass": true
+    },
+    {
+      "case": "apply_absent_token_escrow_enabled_tec_internal",
+      "detail": "escrow absent, featureTokenEscrow on -> tecINTERNAL (preclaim should have caught it)",
+      "pass": true
+    },
+    {
+      "case": "apply_no_cancel_after_tec_no_permission",
+      "detail": "fix1571 on, no sfCancelAfter -> tecNO_PERMISSION, no effects",
+      "pass": true
+    },
+    {
+      "case": "apply_cancel_after_equal_now_tec_no_permission",
+      "detail": "fix1571 on, now == sfCancelAfter: after() is strict -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "apply_cancel_after_in_future_tec_no_permission",
+      "detail": "fix1571 on, now before sfCancelAfter -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "apply_legacy_no_cancel_after_tec_no_permission",
+      "detail": "fix1571 off, no sfCancelAfter -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "apply_legacy_equal_now_tec_no_permission",
+      "detail": "fix1571 off, now == sfCancelAfter: <= fires -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "apply_legacy_after_cancel_time_success",
+      "detail": "fix1571 off, now after sfCancelAfter: XRP escrow cancels, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_dir_failure_tef_bad_ledger",
+      "detail": "owner directory removal fails first -> tefBAD_LEDGER, no effects, balance and count unchanged",
+      "pass": true
+    },
+    {
+      "case": "apply_destination_node_absent_skips_recipient_dir",
+      "detail": "no sfDestinationNode: no recipient directory effect",
+      "pass": true
+    },
+    {
+      "case": "apply_destination_node_present_removed",
+      "detail": "sfDestinationNode present: recipient directory removed after owner directory, before credit",
+      "pass": true
+    },
+    {
+      "case": "apply_destination_dir_failure_tef_bad_ledger",
+      "detail": "recipient directory removal fails -> tefBAD_LEDGER with the owner effect kept, no credit",
+      "pass": true
+    },
+    {
+      "case": "apply_xrp_credited_to_entry_account_not_submitter",
+      "detail": "third-party submitter: XRP amount credited to the escrow entry account balance, 1000 + 500",
+      "pass": true
+    },
+    {
+      "case": "apply_xrp_owner_count_decrement_erase_last",
+      "detail": "owner count 3 -> 2 exactly, erase is the last effect",
+      "pass": true
+    },
+    {
+      "case": "apply_token_amount_token_escrow_disabled_tem_disabled_after_dirs",
+      "detail": "token escrow, featureTokenEscrow off -> temDISABLED only after owner and destination directory removal",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_unlock_success_effects_order",
+      "detail": "Issue escrow: owner dir, destination dir, ripple credit, issuer dir, owner count -1, update, erase",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_issuer_node_absent_skips_issuer_dir",
+      "detail": "no sfIssuerNode: no issuer directory effect, still tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_issuer_dir_failure_after_credit",
+      "detail": "issuer directory removal fails after the credit -> tefBAD_LEDGER, credit effect kept, no erase",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_no_trustline_not_creator_tec_no_line",
+      "detail": "no trust line and submitter is not the escrow account (createAsset false) -> tecNO_LINE",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_no_trustline_creator_insuf_reserve",
+      "detail": "no trust line, creator, reserve short -> tecNO_LINE_INSUF_RESERVE",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_no_trustline_creator_creates_line",
+      "detail": "no trust line, creator, reserve covered: line created, then credit, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_limit_exceeded_not_creator",
+      "detail": "not creator: line balance plus amount over the limit -> tecLIMIT_EXCEEDED, no credit",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_limit_not_checked_for_creator",
+      "detail": "creator (submitter is escrow account): limit check skipped, credit proceeds over the limit",
+      "pass": true
+    },
+    {
+      "case": "apply_issue_parity_rate_credits_full_amount",
+      "detail": "lockedRate is parity on the cancel path: full amount credited, no fee branch at parity",
+      "pass": true
+    },
+    {
+      "case": "apply_mpt_unlock_success",
+      "detail": "MPT escrow with token present: unlock, issuer dir, owner count -1, erase, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_mpt_no_token_not_creator_tec_no_permission",
+      "detail": "no MPToken and not creator -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "apply_mpt_no_token_creator_insuf_reserve",
+      "detail": "no MPToken, creator, reserve short -> tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "case": "apply_mpt_no_token_creator_creates_token",
+      "detail": "no MPToken, creator: token created with owner-count +1 on sleDest, then unlock and the -1, tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "flow_format_rejected_precedes_flags",
+      "detail": "missing sfOwner plus invalid flag: format_rejected, nothing else reached",
+      "pass": true
+    },
+    {
+      "case": "flow_invalid_flag_precedes_preclaim_absent",
+      "detail": "fix1543 on, invalid flag plus absent escrow -> temINVALID_FLAG, preclaim not reached",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_no_target_precedes_apply",
+      "detail": "featureTokenEscrow on, absent escrow -> tecNO_TARGET from preclaim, doApply tecINTERNAL never reached",
+      "pass": true
+    },
+    {
+      "case": "flow_generic_preclaim_failure_passthrough",
+      "detail": "a generic preclaim failure propagates before the transactor's preclaim and doApply",
+      "pass": true
+    },
+    {
+      "case": "flow_third_party_cancels_after_time_funds_to_owner",
+      "detail": "fully valid third-party cancel after sfCancelAfter: tesSUCCESS, erase last, funds to escrow account",
+      "pass": true
+    }
+  ],
+  "digest": "f4c81f84fecd514fccde348dcaf8effa997fc266c1f27a3d2851ee73e4fd452b",
+  "overall_pass": true,
+  "passed": 58,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 58
+}
